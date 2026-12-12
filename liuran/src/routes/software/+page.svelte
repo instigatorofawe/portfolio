@@ -27,29 +27,21 @@
 	<ul class="software">
 		<li>
 			<p class="title">
-				<a href={resolve('software/pushfold/')}>Push/fold heads-up Texas Hold'em solver</a>
+				<a href={resolve('software/pushfold/')}>Push/fold Texas Hold'em solver</a>
 			</p>
 
 			<p class="description">
-				A Nash equilibrium solver for the 2-player Push/Fold (all-in or fold preflop) subgame of
-				Texas Hold'em, written in Rust and compiled to WebAssembly. The game is solved via <a
+				A solver for the 2-player (heads-up) and 3-player (three-way) Push/Fold (all-in or fold
+				preflop) subgames of Texas Hold'em, written in Rust and compiled to WebAssembly. Both games
+				are solved via <a
 					href="https://arxiv.org/abs/1407.5042"
 					target="_blank"
 					rel="noopener noreferrer">CFR+</a
-				>, a counterfactual regret minimization algorithm variant with good empirical performance.
-				Precomputed tables of equities and matchup probabilities enable fast solutions.
-			</p>
-		</li>
-		<li>
-			<p class="title">
-				<a href={resolve('software/threeway/')}>Push/fold three-way Texas Hold'em solver</a>
-			</p>
-
-			<p class="description">
-				A CFR+ approximation of the 3-player Push/Fold subgame of Texas Hold'em, written in Rust and
-				compiled to WebAssembly. With three players CFR carries no convergence guarantee to a Nash
-				equilibrium, so the solver reports NashConv (the summed best-response gaps) instead: a small
-				value still certifies the profile is hard to exploit.
+				>, a counterfactual regret minimization algorithm variant with good empirical performance,
+				using precomputed tables of equities and matchup probabilities. Heads-up converges to a Nash
+				equilibrium; with three players CFR carries no convergence guarantee, so the solver reports
+				NashConv (the summed best-response gaps) instead: a small value still certifies the profile
+				is hard to exploit.
 			</p>
 		</li>
 	</ul>
