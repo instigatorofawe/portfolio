@@ -1,4 +1,4 @@
-/* Heads-up-specific styles for the push/fold solver (PushFold.svelte).
+/* Heads-up-specific styles for the push/fold solver (HeadsUp.svelte).
  *
  * Layered on top of the shared pushfold.css: the component carries both the
  * `.pushfold` (shared) and `.headsup` (this file) root classes. Everything

@@ -48,7 +48,7 @@ const workerSelf = self as unknown as WorkerGlobal;
 
 // One solver instance per worker; its lookup tables are built once on
 // construction and reused across solves, same as the main-thread pattern in
-// PushFold.svelte.
+// HeadsUp.svelte.
 let solver: ThreewaySolver | null = null;
 
 workerSelf.postMessage({ type: 'ready' }, []);

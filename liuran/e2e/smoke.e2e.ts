@@ -95,20 +95,32 @@ test('push/fold solver loads the WASM module and produces a solution', async ({ 
 	await page.goto('/software/pushfold/');
 	await expect(page).toHaveTitle('Ran Liu - Push/Fold Solver');
 
+	await expect(page.getByRole('tab', { name: 'Heads-up' })).toHaveAttribute(
+		'aria-selected',
+		'true'
+	);
+	await expect(page.getByRole('tab', { name: 'Three-way' })).toHaveAttribute(
+		'aria-selected',
+		'false'
+	);
+
 	// The solver instantiates asynchronously; once it resolves, the loading
 	// placeholder is replaced by the strategy grid and frequency summaries.
-	await expect(page.getByText('Loading solver…')).toBeHidden();
-	await expect(page.getByText(/push \d/)).toBeVisible();
-	await expect(page.getByText(/call \d/)).toBeVisible();
+	const headsupPanel = page.getByRole('tabpanel', { name: 'Heads-up' });
+	await expect(headsupPanel.getByText('Loading solver…')).toBeHidden();
+	await expect(headsupPanel.getByText(/push \d/)).toBeVisible();
+	await expect(headsupPanel.getByText(/call \d/)).toBeVisible();
 });
 
-test('three-way solver loads the WASM module and produces a solution', async ({ page }) => {
+test('three-way solver tab loads the WASM module and produces a solution', async ({ page }) => {
 	// The three-way solver runs 1000 CFR+ iterations of an O(N^3) game in a
 	// worker — markedly heavier than the heads-up solver — so give the async
 	// solve room to finish before the assertions time out.
 	test.setTimeout(60_000);
-	await page.goto('/software/threeway/');
-	await expect(page).toHaveTitle('Ran Liu - Three-Way Push/Fold Solver');
+	await page.goto('/software/pushfold/');
+	await expect(page).toHaveTitle('Ran Liu - Push/Fold Solver');
+
+	await page.getByRole('tab', { name: 'Three-way' }).click();
 
 	// Once the worker instantiates the WASM module and the first solve completes,
 	// the loading placeholder gives way to the decision tree, the frequency
@@ -116,7 +128,15 @@ test('three-way solver loads the WASM module and produces a solution', async ({ 
 	// Target the summary spans by class and use toContainText, which normalizes
 	// whitespace — the action word and percentage sit on separate source lines.
 	const solved = { timeout: 60_000 };
-	await expect(page.getByText('Loading solver…')).toBeHidden(solved);
-	await expect(page.locator('.push-summary')).toContainText(/push\s+\d/, solved);
-	await expect(page.locator('.exploitability-summary')).toContainText('bb/100', solved);
+	const threewayPanel = page.getByRole('tabpanel', { name: 'Three-way' });
+	await expect(threewayPanel.getByText('Loading solver…')).toBeHidden(solved);
+	await expect(threewayPanel.locator('.push-summary')).toContainText(/push\s+\d/, solved);
+	await expect(threewayPanel.locator('.exploitability-summary')).toContainText('bb/100', solved);
+
+	// Switching back to heads-up reveals its panel immediately without reloading.
+	await page.getByRole('tab', { name: 'Heads-up' }).click();
+	const headsupPanel = page.getByRole('tabpanel', { name: 'Heads-up' });
+	await expect(headsupPanel).toBeVisible();
+	await expect(threewayPanel).toBeHidden();
+	await expect(headsupPanel.getByText(/push \d/)).toBeVisible();
 });
